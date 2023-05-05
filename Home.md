@@ -65,9 +65,38 @@ fdisk /dev/mmcblk0
 > o (create a new empty DOS partition table)
 > n (new partition)
 > p (primary type partition)
-> 3 (enter number name, my default was Partition 3)
+> 1 (enter number name, my default was Partition 3)
 >   (First sector of partition, aka 0)
-> +256M (Last sector of partition, aka defined partition size)
+> +256M (Last sector of partition size)
+```
+specify the boot partition to be similar to how its installed
+```
+> t
+> 1 (select which partition)
+> l (list)
+> 0c (W95 FAT32 (LBA))
+(refer to fdisk -l to see what it originally was set as)
+```
+### Creating the swap space partition
+```
+> n 
+> p 
+> 2 
+> 
+> +1G
+```
+specify that you want this partition to be a swap partition
+```
+> t
+> 2 (select which partition)
+> 82 (Linux swap)
 ```
 
-
+### Creating the root partition (where LFS will be)
+```
+> n 
+> p 
+> 3 
+> 
+>   (Consumes the rest of the SD card)
+```
