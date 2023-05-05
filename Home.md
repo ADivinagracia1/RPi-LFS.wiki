@@ -39,7 +39,7 @@ ssh pi@192.168.X.XX
 
 ### SSH problems
 #### Problem with the Pi: 
-One possible cause of this issue is that the SSH server is not running on the Raspberry Pi, or is not running on the default port (port 22). You can try restarting the SSH server on the Raspberry Pi to see if that resolves the issue. To do so, you can run the following command on the Raspberry Pi:
+One possible cause of this issue is that the SSH server is not running on the Raspberry Pi, or is not running on the default port (port 22). You can try restarting the SSH server on the Raspberry Pi to see if that resolves the issue. To do so, you can run the following command **on the Raspberry Pi**: (note that you need to connect a keyboard onto the Pi and type in the login info first)
 
 ```
 sudo service ssh restart
