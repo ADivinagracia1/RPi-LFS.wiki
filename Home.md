@@ -26,3 +26,13 @@ EOF
 ```
 
 at this point, eject the SSD out of your computer and run it on the raspberry pi
+
+Use the following commands to connect to the raspberry pi (without connecting anything to it)
+```
+ping raspberrypi.local
+```
+
+Use the default login to ssh into the Pi
+```
+ssh pi@192.168.X.XX
+```
