@@ -100,3 +100,10 @@ specify that you want this partition to be a swap partition
 > 
 >   (Consumes the rest of the SD card)
 ```
+
+## My Partition Setup:
+Device         Boot   Start       End   Sectors  Size Id Type
+/dev/mmcblk0p1         8192    532479    524288  256M  c W95 FAT32 (LBA)
+/dev/mmcblk0p2       532480   1056767    524288  256M  c W95 FAT32 (LBA)
+/dev/mmcblk0p3      1056768   3153919   2097152    1G 82 Linux swap / Solaris
+/dev/mmcblk0p4      3153920 124735487 121581568   58G 83 Linux
