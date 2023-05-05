@@ -36,3 +36,16 @@ Use the default login to ssh into the Pi
 ```
 ssh pi@192.168.X.XX
 ```
+
+### SSH problems
+Problem with the Pi: 
+One possible cause of this issue is that the SSH server is not running on the Raspberry Pi, or is not running on the default port (port 22). You can try restarting the SSH server on the Raspberry Pi to see if that resolves the issue. To do so, you can run the following command on the Raspberry Pi:
+```
+sudo service ssh restart
+```
+
+Problem with the client machine
+The ip that the Pi is returning might have been in used by this machine before. That is saved in ssh-keygen. Run the following command (editing the ip address number itself) to remove the ssh keys of those unused ip numbers from your system
+```
+ssh-keygen -R 192.168.1.XX
+```
