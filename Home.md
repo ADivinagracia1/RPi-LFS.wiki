@@ -55,8 +55,10 @@ The ip that the Pi is returning might have been in used by this machine before. 
 ssh-keygen -R 192.168.1.XX
 ```
 
-# Creating the LFS Partition
+From here, you may begin [Chapter 2.2](https://www.linuxfromscratch.org/lfs/view/stable/chapter02/hostreqs.html) of Linux from scratch
 
+# Creating the LFS Partition
+[Chapter 2.4](https://www.linuxfromscratch.org/lfs/view/stable/chapter02/creatingpartition.html) talks about partitioning your SD card. Here are the steps I took to partitioning mine
 ```
 fdisk /dev/mmcblk0
 ```
@@ -109,4 +111,4 @@ Device         Boot   Start       End   Sectors  Size Id Type
 /dev/mmcblk0p3      1056768   3153919   2097152    1G 82 Linux swap / Solaris
 /dev/mmcblk0p4      3153920 124735487 121581568   58G 83 Linux
 ```
-
+From here, you can continue [Chapter 2.4](https://www.linuxfromscratch.org/lfs/view/stable/chapter02/creatingfilesystem.html) of Linux from scratch
