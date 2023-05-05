@@ -18,7 +18,7 @@ update_config=1
 country=<CA>
 network={
  ssid="TELUS0248"
- psk="r9v2nJd3HP2R"
+ psk="<REDACTED>"
 }
 EOF
 ```
