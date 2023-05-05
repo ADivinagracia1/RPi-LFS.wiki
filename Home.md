@@ -54,3 +54,20 @@ The ip that the Pi is returning might have been in used by this machine before. 
 ```
 ssh-keygen -R 192.168.1.XX
 ```
+
+# Creating the LFS Partition
+
+```
+fdisk /dev/mmcblk0
+```
+### Creating the boot partition
+```
+> o (create a new empty DOS partition table)
+> n (new partition)
+> p (primary type partition)
+> 3 (enter number name, my default was Partition 3)
+>   (First sector of partition, aka 0)
+> +256M (Last sector of partition, aka defined partition size)
+```
+
+
