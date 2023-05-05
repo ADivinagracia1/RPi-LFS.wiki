@@ -22,3 +22,5 @@ network={
 }
 EOF
 ```
+
+at this point, eject the SSD out of your computer and run it on the raspberry pi
