@@ -6,9 +6,9 @@ Download the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and fl
 
 ## SSH + Wifi
 On the SSD, enable ssh by adding the following below
-`touch ssh`
+```touch ssh```
 
-`cat > wpa_supplicant.conf << EOF
+```cat > wpa_supplicant.conf << EOF
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
 update_config=1
 country=<CA>
@@ -17,4 +17,4 @@ network={
  psk="r9v2nJd3HP2R"
 }
 EOF
-`
+```
