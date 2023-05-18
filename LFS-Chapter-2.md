@@ -53,6 +53,7 @@ specify that you want this partition to be a swap partition
 ```
 
 ## My Partition Setup:
+On the SD card
 ```
 Device         Boot   Start       End   Sectors  Size Id Type
 /dev/mmcblk0p1         8192    532479    524288  256M  c W95 FAT32 (LBA)
@@ -60,4 +61,12 @@ Device         Boot   Start       End   Sectors  Size Id Type
 /dev/mmcblk0p3      1056768   3153919   2097152    1G 82 Linux swap / Solaris
 /dev/mmcblk0p4      3153920 124735487 121581568   58G 83 Linux
 ```
+On the USB Drive
+```
+Device      Boot   Start       End   Sectors  Size Id Type
+/dev/sda1p1         2048    526335    524288  256M  c W95 FAT32 (LBA)
+/dev/sda1p2       526336   2623487   2097152    1G 82 Linux swap / Solaris
+/dev/sda1p3      2623488 122879871 120256384 57.3G 83 Linux
+```
+
 From here, you can continue [Chapter 2.4](https://www.linuxfromscratch.org/lfs/view/stable/chapter02/creatingfilesystem.html) of Linux from scratch
