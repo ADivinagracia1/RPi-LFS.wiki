@@ -1,4 +1,12 @@
 # Creating the LFS Partition
+Chapter 2.2 deals with installing the packages needed for the project. For a raspberry pi, you would need to run the following:
+```
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install bison gawk m4 texinfo
+```
+
+
 [Chapter 2.4](https://www.linuxfromscratch.org/lfs/view/stable/chapter02/creatingpartition.html) talks about partitioning your SD card. Here are the steps I took to partitioning mine
 ```
 fdisk /dev/mmcblk0
