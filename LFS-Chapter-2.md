@@ -69,4 +69,12 @@ Device      Boot   Start       End   Sectors  Size Id Type
 /dev/sda1p3      2623488 122879871 120256384 57.3G 83 Linux
 ```
 
+```
+Device         Boot    Start       End  Sectors  Size Id Type
+/dev/mmcblk0p1          8192    532479   524288  256M  c W95 FAT32 (LBA)      [boot]
+/dev/mmcblk0p2        532480  59672165 59139686 28.2G 83 Linux                [host]
+/dev/mmcblk0p3      59672166  61769727  2097562    1G 82 Linux swap / Solaris [swap]
+/dev/mmcblk0p4      61769728 124735487 62965760   30G 83 Linux                [host:LFS]
+```
+
 From here, you can continue [Chapter 2.4](https://www.linuxfromscratch.org/lfs/view/stable/chapter02/creatingfilesystem.html) of Linux from scratch
