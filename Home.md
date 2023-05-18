@@ -54,7 +54,19 @@ The ip that the Pi is returning might have been in used by this machine before. 
 ```
 ssh-keygen -R 192.168.1.XX
 ```
-
+Another problem is that you might get an error that looks like a man-in-the-middle attack (i dont know why, pin) that looks like 
+```
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+```
+To fix this perform the following:
+1. run the command `nano ~/.shh/known_hosts`
+2. Find the ip address that corressponds to your current pi `(192.168.1.XX ssh-ed24419 AAAAA....)`
+3. Delete that line
+You may now SSH into the pi from here
 From here, you may begin [Chapter 2.2](https://www.linuxfromscratch.org/lfs/view/stable/chapter02/hostreqs.html) of Linux from scratch
 
 # Creating the LFS Partition
