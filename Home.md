@@ -63,7 +63,7 @@ IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
 Someone could be eavesdropping on you right now (man-in-the-middle attack)!
 ```
 To fix this perform the following:
-1. run the command `nano ~/.shh/known_hosts`
+1. run the command `nano ~/.ssh/known_hosts`
 2. Find the ip address that corressponds to your current pi `(192.168.1.XX ssh-ed24419 AAAAA....)`
 3. Delete that line
 You may now SSH into the pi from here
