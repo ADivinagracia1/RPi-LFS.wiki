@@ -63,7 +63,9 @@ sudo mkdir /mnt/usb-lfs
 ```
 sudo mount -t ext4 /dev/sda1 /mnt/usb-lfs
 ```
-
+```
+sudo mount -a
+```
 ### 6. Automatically mount the USB drive
 ```
 sudo nano /etc/fstab
@@ -76,10 +78,17 @@ UUID=79a9511d-9148-4591-bd9f-212636f6a787 /mnt/usb-lfs ext4 defaults 0 0
 At this point, you are able to reboot and the partition will be automatically mounted to `/dev/sda1`
 
 Useful commands:
-* 
-* * ```
-* * sudo blkid /dev/sda1
-* * ```
+Find the file system type and UUID:
+```
+sudo blkid /dev/sda1
+```
+
+Check if partition is properly mounted by looking for `/dev/sda1` when running:
+```
+mount
+```
+
+
 
 # Scrap
 ## Creating the LFS Partition
