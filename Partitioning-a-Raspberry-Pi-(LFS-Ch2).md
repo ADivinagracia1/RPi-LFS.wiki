@@ -25,7 +25,6 @@ Disklabel type: gpt
 Disk identifier: 4E46B040-143C-03B3-10AC-91130FC5EC00
 ```
 
-
 ### 1. Allocate space for the partition using `fdisk`
 ```
 sudo fdisk /dev/sda
@@ -38,11 +37,13 @@ First sector (34-122879966, default 2048): {leave empty}
 Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-122879966, default 122879966): +30G
 this should make a new partition named `/dev/sda1`
 ```
-### 2. Create a file system on the partition using
+
+### 2. Create a file system on the partition
 ```
 sudo mkfs -v -t ext4 /dev/sda1
 ```
 At this point, you have partitioned a USB Drive on `/dev/sda1` and made an ext4 file system on it. Now, you need to [mount the USB drive onto the Pi](https://www.raspberrypi-spy.co.uk/2014/05/how-to-mount-a-usb-flash-disk-on-the-raspberry-pi/)
+
 ### 3. Find the UUID (unique ID) of the device
 ```
 ls -l /dev/disk/by-uuid/
@@ -52,11 +53,33 @@ Should show something like:
 lrwxrwxrwx 1 root root 10 May 19 01:12 79a9511d-9148-4591-bd9f-212636f6a787 -> ../../sda1
 ```
 In this case, the UUID of the USB drive is `79a9511d-9148-4591-bd9f-212636f6a787`
+
 ### 4. Create a mount point. First, make the directory to place the partition
 ```
 sudo mkdir /mnt/usb-lfs
 ```
 
+### 5. Manually mount the USB drive
+```
+sudo mount -t ext4 /dev/sda1 /mnt/usb-lfs
+```
+
+### 6. Automatically mount the USB drive
+```
+sudo nano /etc/fstab
+```
+add the following line in the very bottom of the file
+```
+UUID=79a9511d-9148-4591-bd9f-212636f6a787 /mnt/usb-lfs ext4 defaults 0 0
+```
+
+At this point, you are able to reboot and the partition will be automatically mounted to `/dev/sda1`
+
+Useful commands:
+* 
+* * ```
+* * sudo blkid /dev/sda1
+* * ```
 
 # Scrap
 ## Creating the LFS Partition
