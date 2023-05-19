@@ -1,4 +1,7 @@
-# Creating the LFS Partition
+# Partitioning a Raspberry Pi
+
+
+## Creating the LFS Partition
 Chapter 2.2 deals with installing the packages needed for the project. For a raspberry pi, you would need to run the following:
 ```
 sudo apt-get update
