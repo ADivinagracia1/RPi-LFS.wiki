@@ -1,5 +1,6 @@
 # Partitioning a Raspberry Pi
-
+https://upload.wikimedia.org/wikipedia/commons/0/07/GUID_Partition_Table_Scheme.svg
+https://www.raspberrypi-spy.co.uk/2014/05/how-to-mount-a-usb-flash-disk-on-the-raspberry-pi/
 
 ## Creating the LFS Partition
 Chapter 2.2 deals with installing the packages needed for the project. For a raspberry pi, you would need to run the following:
