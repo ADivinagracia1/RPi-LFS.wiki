@@ -1,8 +1,3 @@
-# Partitioning a Raspberry Pi
-https://upload.wikimedia.org/wikipedia/commons/0/07/GUID_Partition_Table_Scheme.svg
-https://www.raspberrypi-spy.co.uk/2014/05/how-to-mount-a-usb-flash-disk-on-the-raspberry-pi/
-
-## Creating the LFS Partition
 Chapter 2.2 deals with installing the packages needed for the project. For a raspberry pi, you would need to run the following:
 ```
 sudo apt-get update
@@ -10,6 +5,36 @@ sudo apt-get upgrade
 sudo apt-get install bison gawk m4 texinfo
 ```
 
+# Partitioning a Raspberry Pi
+https://upload.wikimedia.org/wikipedia/commons/0/07/GUID_Partition_Table_Scheme.svg
+
+https://www.raspberrypi-spy.co.uk/2014/05/how-to-mount-a-usb-flash-disk-on-the-raspberry-pi/
+
+Plug in your USB drive onto the Pi. To look at the available drives on the Pi, run
+```
+sudo fdisk -l
+```
+The information corresponding to the USB drive should look like
+```
+Disk /dev/sda: 58.59 GiB, 62914560000 bytes, 122880000 sectors
+Disk model: Flash Disk
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 4E46B040-143C-03B3-10AC-91130FC5EC00
+
+Device     Start      End  Sectors Size Type
+/dev/sda1   2048 62916607 62914560  30G Linux filesystem
+```
+
+
+1. Allocate space for the partition using `fdisk`
+
+
+
+# Scrap
+## Creating the LFS Partition
 
 [Chapter 2.4](https://www.linuxfromscratch.org/lfs/view/stable/chapter02/creatingpartition.html) talks about partitioning your SD card. Here are the steps I took to partitioning mine
 ```
