@@ -10,6 +10,8 @@ https://upload.wikimedia.org/wikipedia/commons/0/07/GUID_Partition_Table_Scheme.
 
 https://www.raspberrypi-spy.co.uk/2014/05/how-to-mount-a-usb-flash-disk-on-the-raspberry-pi/
 
+[Chapter 2.4](https://www.linuxfromscratch.org/lfs/view/stable/chapter02/creatingpartition.html) talks about partitioning your SD card. Here are the steps I took to partitioning mine. You will need to create a partition on a separate USB drive. Modifying the partition on the host machine (in this case, Raspian) would cause problems since it houses the OS you're developing on. 
+
 Plug in your USB drive onto the Pi. To look at the available drives on the Pi, run
 ```
 sudo fdisk -l
@@ -93,7 +95,6 @@ mount
 # Scrap
 ## Creating the LFS Partition
 
-[Chapter 2.4](https://www.linuxfromscratch.org/lfs/view/stable/chapter02/creatingpartition.html) talks about partitioning your SD card. Here are the steps I took to partitioning mine
 ```
 fdisk /dev/mmcblk0
 ```
