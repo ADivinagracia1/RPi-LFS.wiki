@@ -90,4 +90,16 @@ Check if partition is properly mounted by looking for `/dev/sda1` when running:
 mount
 ```
 
+# Setting the Environment Variables
 From here, you can continue [Chapter 2.4](https://www.linuxfromscratch.org/lfs/view/stable/chapter02/creatingfilesystem.html) of Linux from scratch
+
+Define an environment variable for `LFS` so that it would be be easily accessible in future chapters. 
+```
+export LFS=/mnt/usb-lfs
+```
+
+Note that you can check if `LFS` is defined by writing
+```
+cat $LFS
+```
+
