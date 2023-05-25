@@ -39,20 +39,6 @@ A good footnote is defining the Standard build unit ([SBU, Ch4.5](https://www.li
 
 Note that you want to test that a package is properly installed. Thus, the LFS book provides some instructions about the [test suites (Ch4.6)](https://www.linuxfromscratch.org/lfs/view/stable/chapter04/abouttestsuites.html) that each package might have. Running the test suite every time a package is finished installing is good practice.
 
-===============================================================================
-### Linking tools (might move to different page)
-
-Creating a symbolic link from /tools to /mnt/usb-lfs/tools allows programs and processes to access the tools directory from its usual location (/tools) while actually pointing to the tools directory on your USB drive (/mnt/usb-lfs/tools). This can be helpful if you want to keep the tools directory separate from the main system but still have it easily accessible.
-
-To do this:
-```
-mkdir $LFS/tools
-```
-```
-ln -sv $LFS/tools /
-```
-
-
 
 
 
