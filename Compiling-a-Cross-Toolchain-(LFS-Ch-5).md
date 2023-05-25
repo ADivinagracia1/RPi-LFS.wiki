@@ -13,7 +13,8 @@ What is a cross toolchain?
 
 Understand host isolation
 
-
+# Installing Binutils ([Ch 5.2](https://www.linuxfromscratch.org/lfs/view/stable/chapter05/binutils-pass1.html))
+The Binutils package contains a linker, an assembler, and other tools for handling object files.
 
 
 
