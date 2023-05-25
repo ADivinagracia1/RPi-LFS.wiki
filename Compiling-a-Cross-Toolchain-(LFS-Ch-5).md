@@ -53,13 +53,12 @@ set | grep LFS_TGT
 ```
 Install binutils:
 ```
-time { .../configure --prefix=$LFS/tools \
+time { ../configure --prefix=$LFS/tools \
              --with-sysroot=$LFS \
              --target=$LFS_TGT   \
              --disable-nls       \
              --enable-gprofng=no \
-             --disable-werror 
-&& make && make install; }
+             --disable-werror && make && make install; }
 ```
 
 
