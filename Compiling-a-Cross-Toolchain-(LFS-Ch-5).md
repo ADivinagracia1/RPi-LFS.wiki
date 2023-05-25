@@ -13,11 +13,54 @@ What is a cross toolchain?
 
 Understand host isolation
 
+Note down important compilation instructions
+
 # Installing Binutils ([Ch 5.2](https://www.linuxfromscratch.org/lfs/view/stable/chapter05/binutils-pass1.html))
 The Binutils package contains a linker, an assembler, and other tools for handling object files.
 
-
-
+Change directory to `$LFS/sources` and extract the binutils.tar using the following command
+```
+tar -xvf binutils-2.40.tar.xz
+```
+cd into the new `binutils` folder and create a separate build directory:
+```
+mkdir -v build
+cd       build
+```
+Make sure that you're running everything on the `lfs` user
+```
+su - lfs
+```
+Since we're running the project on raspberry pi, we need to edit the bash_rc:
+```
+nano ~/.bash_rc
+```
+Changing the line from:
+```
+LFS_TGT=aarch64-lfs-linux-gnu
+```
+to
+```
+LFS_TGT=aarch64-lfs-linux-gnueabihf
+```
+To check, if the change occurred run the following command and check that `LFS_TGT=aarch64-lfs-linux-gnueabihf`
+```
+set
+```
+alternatively:
+```
+set | grep LFS_TGT
+```
+Install binutils:
+```
+time { .../configure --prefix=$LFS/tools \
+             --with-sysroot=$LFS \
+             --target=$LFS_TGT   \
+             --disable-nls       \
+             --enable-gprofng=no \
+             --disable-werror 
+&& make && make install; }
+```
 
 
 ### Linking tools (might move to different page)
