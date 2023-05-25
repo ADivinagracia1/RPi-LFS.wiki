@@ -93,7 +93,16 @@ mount
 # Setting the Environment Variables
 From here, you can continue [Chapter 2.4](https://www.linuxfromscratch.org/lfs/view/stable/chapter02/creatingfilesystem.html) of Linux from scratch
 
-Define an environment variable for `LFS` so that it would be be easily accessible in future chapters. 
+Define an environment variable for `LFS` so that it would be be easily accessible in future chapters. To ensure that the $LFS environment variable is defined every time you boot up the system, run the following:
+```
+sudo nano /etc/environment
+```
+Write the following onto the environment file
+```
+LFS=/mnt/usb-lfs
+```
+
+To manually define the environment variable, the command is:
 ```
 export LFS=/mnt/usb-lfs
 ```
