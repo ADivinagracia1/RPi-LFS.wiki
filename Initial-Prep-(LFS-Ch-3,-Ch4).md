@@ -31,7 +31,7 @@ pushd $LFS/sources
 popd
 ```
 
-From here, the contents of chapter 4 provide a really good reference
+From here, the contents of chapter 4 provides a really good reference
 * [Add lfs user](https://www.linuxfromscratch.org/lfs/view/stable/chapter04/addinguser.html)
 * [Setting up the environment](https://www.linuxfromscratch.org/lfs/view/stable/chapter04/settingenvironment.html)
 
