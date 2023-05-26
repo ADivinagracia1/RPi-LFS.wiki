@@ -90,3 +90,18 @@ mkdir $LFS/tools
 ln -sv $LFS/tools /
 ```
 
+# Installing cross GCC
+
+Ensure that you are `lfs` user and located at `$LFS/sources` before running the following command
+```
+tar -xvf gcc-12.2.0.tar.xz
+```
+cd into the gcc-12.1.0 directory you had just extracted and run the following:
+```
+tar -xf ../mpfr-4.2.0.tar.xz
+mv -v mpfr-4.2.0 mpfr
+tar -xf ../gmp-6.2.1.tar.xz
+mv -v gmp-6.2.1 gmp
+tar -xf ../mpc-1.3.1.tar.gz
+mv -v mpc-1.3.1 mpc
+```
