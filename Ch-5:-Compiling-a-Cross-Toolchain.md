@@ -105,3 +105,32 @@ mv -v gmp-6.2.1 gmp
 tar -xf ../mpc-1.3.1.tar.gz
 mv -v mpc-1.3.1 mpc
 ```
+The GCC documentation recommends building GCC in a dedicated build directory
+```
+mkdir -v build
+cd       build
+```
+Prepare GCC for compilation:
+```
+../configure                  \
+    --target=$LFS_TGT         \
+    --prefix=$LFS/tools       \
+    --with-glibc-version=2.37 \
+    --with-sysroot=$LFS       \
+    --with-newlib             \
+    --without-headers         \
+    --enable-default-pie      \
+    --enable-default-ssp      \
+    --disable-nls             \
+    --disable-shared          \
+    --disable-multilib        \
+    --disable-threads         \
+    --disable-libatomic       \
+    --disable-libgomp         \
+    --disable-libquadmath     \
+    --disable-libssp          \
+    --disable-libvtv          \
+    --disable-libstdcxx       \
+    --enable-languages=c,c++ --with-arch=armv8-a+crc+simd --with-tune=cortex-a72 --with-fpu=neon-fp-armv8 --with-float=hard
+```
+
