@@ -5,15 +5,15 @@ Before proceeding with the rest of the book, understand and take down notes for 
 
 Before entering any commands, Understand the following notes:
 
-What is a Toolchain?
+### What is a Toolchain?
 - a set of tools or utilities that converts source code to something (bin, exe) that can be executed on the target system (arm, linux, osx...)
 - Compilers, linkers, assemblers, parsing, deployment are examples of toolchains
 
-Compiling
+### Compiling
 - process of converting source code into low-level machine code for a specific processor architecture
 - compiling is a multi-stage process involving multiple tools to a binary
 
-Compilation Process
+#### Compilation Process
 - file.c -[Preprocessing]-> file.i -[Compiling]-> file.s -[Assembler]-> file.o, multiple -[Linker]-> file.o, single
 - Preprocessing - expands macros to organize 
 - Compiling 
@@ -25,7 +25,7 @@ What is a Cross Compiler?
 ex: a compiler running on a windows platform that generates code for Linux platforms
 
 Canadian Cross (Cross compiler example)
-Suppose you writing software for Android systems. Surely, you wouldn't write and compile code on an Android device. You write code on a system-A that has the tools and the computing power. You build and write a compiler on system-A that's targeted to run on system-B, the slower Android system. Read more about it on the (ii. toolchain technical notes)[https://www.linuxfromscratch.org/lfs/view/stable/partintro/toolchaintechnotes.html] chapter in the LFS book.
+Suppose you writing software for Android systems. Surely, you wouldn't write and compile code on an Android device. You write code on a system-A that has the tools and the computing power. You build and write a compiler on system-A that's targeted to run on system-B, the slower Android system. Read more about it on the [ii. toolchain technical notes](https://www.linuxfromscratch.org/lfs/view/stable/partintro/toolchaintechnotes.html) chapter in the LFS book.
 
 
 
