@@ -76,7 +76,10 @@ time { ../configure --prefix=$LFS/tools \
              --enable-gprofng=no \
              --disable-werror && make && make install; }
 ```
-
+Once binutils is successfully installed, remove the extracted file. Binutils is already in your system, so the initially extracted files just take up the limited space in your Raspberry Pi. Ensure that you are the `root` user when running this command:
+```
+rm -rf binutils-2.40.
+```
 
 ### Linking tools (might move to different page)
 
@@ -164,7 +167,10 @@ flag during linking and do at least one of the following:
 See any operating system documentation about shared libraries for
 more information, such as the ld(1) and ld.so(8) manual pages.
 ```
-
+Once gcc is successfully installed, remove the extracted file. Gcc is already in your system, so the initially extracted files just take up the limited space in your Raspberry Pi. Ensure that you are the `root` user when running this command:
+```
+rm -rf gcc-12.2.0
+```
 # Installing API Headers ([Ch 5.3](https://www.linuxfromscratch.org/lfs/view/stable/chapter05/linux-headers.html))
  
 The Linux kernel needs to expose an Application Programming Interface (API) for the system's C library (Glibc in LFS) to use. This is done by way of sanitizing various C header files that are shipped in the Linux kernel source tarball.
