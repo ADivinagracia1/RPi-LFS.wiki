@@ -90,7 +90,7 @@ mkdir $LFS/tools
 ln -sv $LFS/tools /
 ```
 
-# Installing cross GCC
+# Installing cross GCC ([Ch 5.2](https://www.linuxfromscratch.org/lfs/view/stable/chapter05/gcc-pass1.html))
 
 Ensure that you are `lfs` user and located at `$LFS/sources` before running the following command
 ```
@@ -110,7 +110,7 @@ The GCC documentation recommends building GCC in a dedicated build directory
 mkdir -v build
 cd       build
 ```
-Prepare GCC for compilation:
+Prepare GCC for compilation. If this command does not work, try again without the `--with..` parameters at the end
 ```
 ../configure                  \
     --target=$LFS_TGT         \
@@ -133,4 +133,22 @@ Prepare GCC for compilation:
     --disable-libstdcxx       \
     --enable-languages=c,c++ --with-arch=armv8-a+crc+simd --with-tune=cortex-a72 --with-fpu=neon-fp-armv8 --with-float=hard
 ```
+When there are no errors that pop up in the terminal, finish up with
+```
+make -j4
+```
+and
+```
+make install
+```
+note that `-j4` flag uses up the 4 cores available in the Raspberry Pi. This way, we can at least install the package 3 times faster.
+
+If there are errors that pop up, perform a re-install. Delete the extracted .tar file and follow the process 
+
+
+# Installing API Headers ([Ch 5.3](https://www.linuxfromscratch.org/lfs/view/stable/chapter05/linux-headers.html))
+ 
+The Linux kernel needs to expose an Application Programming Interface (API) for the system's C library (Glibc in LFS) to use. This is done by way of sanitizing various C header files that are shipped in the Linux kernel source tarball.
+
+
 
