@@ -175,5 +175,13 @@ rm -rf gcc-12.2.0
  
 The Linux kernel needs to expose an Application Programming Interface (API) for the system's C library (Glibc in LFS) to use. This is done by way of sanitizing various C header files that are shipped in the Linux kernel source tarball.
 
+Like previous packages:
+```
+tar -xvf linux-6.1.11.tar.xz
+```
+`cd` into the extracted folder and ensure that there are no stale files embedded in the package
+```
+make mrproper
+```
 
 
