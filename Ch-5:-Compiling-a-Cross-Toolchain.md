@@ -183,5 +183,15 @@ tar -xvf linux-6.1.11.tar.xz
 ```
 make mrproper
 ```
-
-
+```
+make headers
+```
+```
+find usr/include -type f ! -name '*.h' -delete
+```
+```
+cp -rv usr/include $LFS/usr
+```
+Alternatively, you can install the Linux kernel from the Raspberry Pi website and get the .tar file straight from GitHub. However, I am not sure which version works the best. Do this at your own risk
+https://www.raspberrypi.com/documentation/computers/linux_kernel.html
+https://github.com/raspberrypi/linux/tree/rpi-6.1.y
