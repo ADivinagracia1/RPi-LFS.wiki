@@ -238,6 +238,15 @@ Fix a hard coded path to the executable loader in the ldd script:
 ```
 sed '/RTLDLIST=/s@/usr@@g' -i $LFS/usr/bin/ldd
 ```
+
+```
+ln -sfv ld-linux-aarch64.so.1 $LFS/lib/ld-lsb.so.3
+```
+
+check if change occurred (stored in lib):
+```
+ls -l $LFS/lib
+```
 ### Testing Glibc
 At this point, it is imperative to stop and ensure that the basic functions (compiling and linking) of the new toolchain are working as expected
 ```
@@ -245,7 +254,7 @@ echo 'int main(){}' | $LFS_TGT-gcc -xc -
 readelf -l a.out | grep ld-linux
 ```
 If done correctly, you will see:
-`[Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]`
+`[Requesting program interpreter: /lib/ld-linux-aarch64.so.1]`
 Remove the output file when done
 ```
 rm -v a.out
