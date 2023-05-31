@@ -195,3 +195,58 @@ cp -rv usr/include $LFS/usr
 Alternatively, you can install the Linux kernel from the Raspberry Pi website and get the .tar file straight from GitHub. However, I am not sure which version works the best. Do this at your own risk
 https://www.raspberrypi.com/documentation/computers/linux_kernel.html
 https://github.com/raspberrypi/linux/tree/rpi-6.1.y
+
+# Installing Glibc
+First, create a symbolic link for LSB compliance
+```
+ln -sfv ld-linux.so.3 $LFS/lib/ld-lsb.so.3
+```
+Some of the Glibc programs use the non-FHS-compliant /var/db directory to store their runtime data. Apply the following patch to make such programs store their runtime data in the FHS-compliant locations:
+```
+patch -Np1 -i ../glibc-2.37-fhs-1.patch
+```
+
+```
+mkdir -v build
+cd       build
+```
+Ensure that the ldconfig and sln utilities are installed into /usr/sbin:
+```
+echo "rootsbindir=/usr/sbin" > configparms
+```
+Next, prepare Glibc for compilation:
+```
+../configure                             \
+      --prefix=/usr                      \
+      --host=$LFS_TGT                    \
+      --build=$(../scripts/config.guess) \
+      --enable-kernel=3.2                \
+      --with-headers=$LFS/usr/include    \
+      libc_cv_slibdir=/usr/lib
+```
+You can run a regular ol' `make` command. But `time` shows us how long the build lasts, and `-j4` forces forces the Pi to use all 4 CPU cores
+```
+time make -j4
+```
+```
+make DESTDIR=$LFS install
+```
+NOTE: DESTDIR=$LFS
+The DESTDIR make variable is used by almost all packages to define the location where the package should be installed. If it is not set, it defaults to the root (/) directory. Here we specify that the package is installed in $LFS , which will become the root directory
+
+Fix a hard coded path to the executable loader in the ldd script:
+```
+sed '/RTLDLIST=/s@/usr@@g' -i $LFS/usr/bin/ldd
+```
+### Testing Glibc
+At this point, it is imperative to stop and ensure that the basic functions (compiling and linking) of the new toolchain are working as expected
+```
+echo 'int main(){}' | $LFS_TGT-gcc -xc -
+readelf -l a.out | grep ld-linux
+```
+If done correctly, you will see:
+`[Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]`
+Remove the output file when done
+```
+rm -v a.out
+```
