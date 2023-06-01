@@ -305,3 +305,34 @@ Remove the libtool archive files because they are harmful for cross-compilation:
 ```
 rm -v $LFS/usr/lib/lib{stdc++,stdc++fs,supc++}.la
 ```
+
+### Checking libstdc++
+(Check developed by ChatGPT)
+```
+nano test.cpp
+```
+Copy-paste the following code:
+```
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string message = "Hello, LFS!";
+    std::cout << message << std::endl;
+    return 0;
+}
+```
+Compile:
+```
+g++ -o test test.cpp
+```
+Run:
+```
+./test
+```
+If there are no errors and the command outputs `Hello, LFS!`, then you've done everything in this chapter correctly!
+
+Remove the test files once you're done with it
+```
+rm test test.cpp
+```
