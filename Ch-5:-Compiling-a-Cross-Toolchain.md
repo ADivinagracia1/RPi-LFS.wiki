@@ -197,9 +197,16 @@ https://www.raspberrypi.com/documentation/computers/linux_kernel.html
 https://github.com/raspberrypi/linux/tree/rpi-6.1.y
 
 # Installing Glibc
+```
+tar -xvf glibc-2.37.tar.xz
+```
 First, create a symbolic link for LSB compliance
 ```
 ln -sfv ld-linux.so.3 $LFS/lib/ld-lsb.so.3
+```
+Check if the file exists:
+```
+ls -l $LFS/lib/ld-*
 ```
 Some of the Glibc programs use the non-FHS-compliant /var/db directory to store their runtime data. Apply the following patch to make such programs store their runtime data in the FHS-compliant locations:
 ```
