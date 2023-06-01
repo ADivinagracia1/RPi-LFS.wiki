@@ -266,6 +266,15 @@ Remove the output file when done
 ```
 rm -v a.out
 ```
+Now that our cross-toolchain is complete, finalize the installation of the limits.h header. To do this, run a utility provided by the GCC developers. If the command fails, run the command as `root` user
+```
+$LFS/tools/libexec/gcc/$LFS_TGT/12.2.0/install-tools/mkheaders
+```
+Don't forget to delete the extracted folder after `cd ../..`
+```
+rn -rf glibc-2.37
+```
+
 # Installing Libstdc from GCC
 
 Extract the .tar file if you don't have it on your system
