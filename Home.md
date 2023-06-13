@@ -1,8 +1,14 @@
-Welcome to the RPi-LFS wiki!
+Welcome to the RPi-LFS wiki! This is where Andrei leaves the commands and keeps the notes to bring up a Linux system from scratch on a Raspberry Pi. Linux from Scratch (LFS) is an open-sourced project where you can make your own Linux distribution from scratch (Like Ubuntu, Debian, Manjaro etc...). This way, you can make an OS that you can design exactly to your needs, saving disk space by installing packages that you only need, and 100% transparency about the security of the system. Andrei has chosen to run this project on embedded system for possible applications on future Raspberry Pi projects. 
+
+"Building LFS could be compared to a finished house. LFS will give you the skeleton of a house, but it's up to you to install plumbing, electrical outlets, kitchen, bath, wallpaper, etc. You have the ability to turn it into whatever type of system you need it to be, customized completely for you." -LFS homepage
+
+The rest of the information in this page is bringing up a Raspberry Pi so that it's chapter-1-ready alongside any possible errors you'd encounter. Think of it as Chapter 0 of LFS: Raspberry Pi edition.
 
 # Setting Up the Pi
 
 Download the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and flash the Raspberry Pi OS Lite (32-bit). Install on a 32GB SSD minimum (64GB+ preferred) 
+
+In this version, the host machine where we'll be working on is on Raspbian Lite on a Raspberry Pi. The Linux distro that we're creating is mounted on an external USB drive.
 
 ## SSH + Wifi
 https://www.youtube.com/watch?v=63yw7b0NuWc
