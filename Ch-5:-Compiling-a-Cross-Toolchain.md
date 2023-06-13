@@ -1,3 +1,5 @@
+This chapter is all about the cross-compiler, building it, and creating a set of tools for it. 
+
 Before proceeding with the rest of the book, understand and take down notes for the [preliminary chapters](https://www.linuxfromscratch.org/lfs/view/stable/partintro/introduction.html). This part of the LFS project is divided into 3 parts
 1. Building a cross compiler and its associated libraries
 2. Using this cross toolchain to build several utilities in a way that isolates them from the host distribution
@@ -26,6 +28,8 @@ ex: a compiler running on a windows platform that generates code for Linux platf
 
 ### Canadian Cross (Cross compiler example)
 Suppose you writing software for Android systems. Surely, you wouldn't write and compile code on an Android device. You write code on a system-A that has the tools and the computing power. You build and write a compiler on system-A that's targeted to run on system-B, the slower Android system. Read more about it on the [ii. toolchain technical notes](https://www.linuxfromscratch.org/lfs/view/stable/partintro/toolchaintechnotes.html) chapter in the LFS book.
+
+![Example_of_Canadian_Cross,_scheme svg](https://github.com/ADivinagracia1/RPi-LFS/assets/123853926/2621e0ec-5211-4f15-8262-93500cb2c6a0)
 
 Understand host isolation
 
