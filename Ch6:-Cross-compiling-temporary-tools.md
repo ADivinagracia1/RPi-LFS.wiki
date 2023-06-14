@@ -29,7 +29,33 @@ rm -r m4-1.4.19
 
 # Ncurses
 The Ncurses package contains libraries for terminal-independent handling of character screens
+Ensure `gawk` is installed by writing `dpkg -s gawk`
 ```
 tar -xvf ncurses-6.4.tar.gz
 cd ncurses-6.4
+```
+```
+sed -i s/mawk// configure
+```
+```
+mkdir build
+pushd build
+  ../configure
+  make -C include
+  make -C progs tic
+popd
+```
+```
+./configure --prefix=/usr                \
+            --host=$LFS_TGT              \
+            --build=$(./config.guess)    \
+            --mandir=/usr/share/man      \
+            --with-manpage-format=normal \
+            --with-shared                \
+            --without-normal             \
+            --with-cxx-shared            \
+            --without-debug              \
+            --without-ada                \
+            --disable-stripping          \
+            --enable-widec
 ```
