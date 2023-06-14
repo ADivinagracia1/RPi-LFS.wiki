@@ -338,5 +338,5 @@ If there are no errors and the command outputs `Hello, LFS!`, then you've done e
 
 Remove the test files once you're done with it
 ```
-rm test test.cpp
+rm -v test test.cpp
 ```
