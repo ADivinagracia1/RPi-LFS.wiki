@@ -4,7 +4,8 @@ Using the utilities will be possible in the next chapter after entering the “c
 
 The chroot command in Linux is used to change the root directory for a process or a set of processes. It allows you to create a contained environment with its own root directory, separate from the main system's root directory. The term "chroot" stands for "change root."
 
-# m4
+# M4
+The M4 package contains a macro processor.
 ```
 tar -xvf m4-1.4.19.tar.xz
 cd m4-1.4.19
@@ -24,4 +25,11 @@ remove everything when finished
 ```
 cd ..
 rm -r m4-1.4.19
+```
+
+# Ncurses
+The Ncurses package contains libraries for terminal-independent handling of character screens
+```
+tar -xvf ncurses-6.4.tar.gz
+cd ncurses-6.4
 ```
