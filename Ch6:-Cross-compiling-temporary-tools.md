@@ -90,10 +90,93 @@ make
 ```
 make DESTDIR=$LFS install
 ```
+Make a link for the programs that use sh for a shell:
 ```
 ln -sv bash $LFS/bin/sh
 ```
 ```
 cd ..
 rm -rf bash-5.2.15
+```
+# Coreutils
+The Coreutils package contains the basic utility programs needed by every operating system.
+```
+tar -xvf coreutils-9.1.tar.xz
+cd coreutils-9.1
+```
+```
+./configure --prefix=/usr                     \
+            --host=$LFS_TGT                   \
+            --build=$(build-aux/config.guess) \
+            --enable-install-program=hostname \
+            --enable-no-install-program=kill,uptime
+```
+```
+make
+```
+```
+make DESTDIR=$LFS install
+```
+```
+mv -v $LFS/usr/bin/chroot              $LFS/usr/sbin
+mkdir -pv $LFS/usr/share/man/man8
+mv -v $LFS/usr/share/man/man1/chroot.1 $LFS/usr/share/man/man8/chroot.8
+sed -i 's/"1"/"8"/'                    $LFS/usr/share/man/man8/chroot.8
+```
+```
+cd ..
+rm -rf coreutils-9.1
+```
+# Diffutils
+The Diffutils package contains programs that show the differences between files or directories.
+```
+tar -xvf 
+cd 
+```
+```
+./configure --prefix=/usr --host=$LFS_TGT
+```
+```
+make
+```
+```
+make DESTDIR=$LFS install
+```
+```
+cd 
+rm -rf 
+```
+
+# File
+The File package contains a utility for determining the type of a given file or files.
+```
+tar -xvf 
+cd 
+```
+```
+mkdir build
+pushd build
+  ../configure --disable-bzlib      \
+               --disable-libseccomp \
+               --disable-xzlib      \
+               --disable-zlib
+  make
+popd
+```
+```
+./configure --prefix=/usr --host=$LFS_TGT --build=$(./config.guess)
+```
+```
+make FILE_COMPILE=$(pwd)/build/src/file
+```
+```
+make DESTDIR=$LFS install
+```
+Remove this because its harmful for installation
+```
+rm -v $LFS/usr/lib/libmagic.la
+```
+```
+cd 
+rm -rf 
 ```
