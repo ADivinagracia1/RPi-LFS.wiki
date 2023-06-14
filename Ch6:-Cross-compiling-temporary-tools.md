@@ -20,3 +20,8 @@ make
 ```
 make DESTDIR=$LFS install
 ```
+remove everything when finished
+```
+cd ..
+rm -r m4-1.4.19
+```
