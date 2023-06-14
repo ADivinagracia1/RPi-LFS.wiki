@@ -28,7 +28,8 @@ rm -r m4-1.4.19
 ```
 
 # Ncurses
-The Ncurses package contains libraries for terminal-independent handling of character screens
+The Ncurses package contains libraries for terminal-independent handling of character screens.
+
 Ensure `gawk` is installed by writing `dpkg -s gawk`
 ```
 tar -xvf ncurses-6.4.tar.gz
@@ -58,4 +59,41 @@ popd
             --without-ada                \
             --disable-stripping          \
             --enable-widec
+```
+```
+make
+```
+```
+make DESTDIR=$LFS TIC_PATH=$(pwd)/build/progs/tic install
+echo "INPUT(-lncursesw)" > $LFS/usr/lib/libncurses.soc
+```
+```
+cd ..
+rm -rf ncurses-6.4
+```
+
+# Bash
+The Bash package contains the Bourne-Again Shell
+```
+tar -xvf bash-5.2.15.tar.gz
+cd bash-5.2.15
+```
+```
+./configure --prefix=/usr                      \
+            --build=$(sh support/config.guess) \
+            --host=$LFS_TGT                    \
+            --without-bash-malloc
+```
+```
+make
+```
+```
+make DESTDIR=$LFS install
+```
+```
+ln -sv bash $LFS/bin/sh
+```
+```
+cd ..
+rm -rf bash-5.2.15
 ```
