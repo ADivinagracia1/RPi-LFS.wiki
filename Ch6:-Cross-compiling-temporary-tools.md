@@ -130,8 +130,8 @@ rm -rf coreutils-9.1
 # Diffutils
 The Diffutils package contains programs that show the differences between files or directories.
 ```
-tar -xvf 
-cd 
+tar -xvf diffutils-3.9.tar.xz
+cd diffutils-3.9
 ```
 ```
 ./configure --prefix=/usr --host=$LFS_TGT
@@ -143,8 +143,8 @@ make
 make DESTDIR=$LFS install
 ```
 ```
-cd 
-rm -rf 
+cd ..
+rm -rf diffutils-3.9 
 ```
 
 # File
