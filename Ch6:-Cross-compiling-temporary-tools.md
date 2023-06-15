@@ -150,8 +150,8 @@ rm -rf diffutils-3.9
 # File
 The File package contains a utility for determining the type of a given file or files.
 ```
-tar -xvf 
-cd 
+tar -xvf file-5.44.tar.xz
+cd file-5.44
 ```
 ```
 mkdir build
@@ -177,6 +177,6 @@ Remove this because its harmful for installation
 rm -v $LFS/usr/lib/libmagic.la
 ```
 ```
-cd 
-rm -rf 
+cd ..
+rm -rf file-5.44 
 ```
