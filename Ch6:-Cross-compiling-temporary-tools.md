@@ -472,7 +472,8 @@ This one is 4.6 SBU of build time so you need to keep things running. Who would 
 The GCC package contains the GNU compiler collection, which includes the C and C++ compilers.
 
 ```
-
+tar -xvf gcc-12.2.0.tar.gz
+cd gcc-12.2.0
 ```
 ```
 tar -xf ../mpfr-4.2.0.tar.xz
