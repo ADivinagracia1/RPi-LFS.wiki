@@ -4,6 +4,15 @@ Using the utilities will be possible in the next chapter after entering the “c
 
 The chroot command in Linux is used to change the root directory for a process or a set of processes. It allows you to create a contained environment with its own root directory, separate from the main system's root directory. The term "chroot" stands for "change root."
 
+## Note: 
+You should check the contents of these files in the mounted directory below. More than the description, it can show you the exact files that are used in each package. 
+```
+$LFS/sources
+```
+Though, you will need to unzip the package and use `tar -xvf ___.tar.gz`
+
+Notice that I stopped writing to remove the unzip/untar'd folders. Those folders are stored in the usb drive `$LFS`. You have a lot of storage in it anyway, so dont even sweat LMAO. 64GB
+
 # M4
 The M4 package contains a macro processor.
 ```
@@ -203,4 +212,214 @@ make DESTDIR=$LFS install
 ```
 cd ..
 rm -rf findutils-4.9.0.tar.xz
+```
+
+# Gawk
+The Gawk package contains programs for manipulating text files.
+
+```
+tar -xvf  gawk-5.2.1.tar.xz
+cd gawk-5.2.1
+```
+List of tools for ls
+```
+ABOUT-NLS    NEWS.0	 awkgram.y     configure.ac  floatmagic.h  main.c      protos.h
+AUTHORS      NEWS.1	 awklib        custom.h      gawkapi.c	   missing_d   re.c
+COPYING      POSIX.STD	 build-aux     debug.c	     gawkapi.h	   mpfr.c      replace.c
+ChangeLog    README	 builtin.c     doc	     gawkbug.in    msg.c       str_array.c
+ChangeLog.0  README_d	 cint_array.c  eval.c	     gawkmisc.c    node.c      support
+ChangeLog.1  TODO	 cmd.h	       ext.c	     gettext.h	   nonposix.h  symbol.c
+INSTALL      aclocal.m4  command.c     extension     int_array.c   pc	       test
+Makefile.am  array.c	 command.y     extras	     interpret.h   po	       version.c
+Makefile.in  awk.h	 configh.in    field.c	     io.c	   posix       vms
+NEWS	     awkgram.c	 configure     floatcomp.c   m4		   profile.c
+```
+```
+sed -i 's/extras//' Makefile.in
+```
+```
+./configure --prefix=/usr   \
+            --host=$LFS_TGT \
+            --build=$(build-aux/config.guess)
+```
+```
+make
+```
+```
+make DESTDIR=$LFS install
+```
+```
+cd ..
+rm -rf gawk-5.2.1
+```
+
+# Grep
+The Grep package contains programs for searching through the contents of files.
+```
+tar -xvf grep-3.8.tar.xz
+cd grep-3.8
+```
+```
+./configure --prefix=/usr   \
+            --host=$LFS_TGT
+```
+```
+make
+```
+```
+make DESTDIR=$LFS install
+```
+```
+cd ..
+rm -rf grep-3.8
+```
+
+# Gzip
+The Gzip package contains programs for compressing and decompressing files.
+
+```
+tar -xvf gzip-1.12.tar.xz
+cd gzip-1.12.tar.xz
+```
+```
+./configure --prefix=/usr --host=$LFS_TGT
+```
+```
+make
+```
+```
+make DESTDIR=$LFS install
+```
+cd ..
+rm -rf rm -rf gzip-1.12
+```
+
+# Make
+The Make package contains a program for controlling the generation of executables and other non-source files of a package from source files.
+
+(its the program you've been using over and over and over in this chapter)
+
+```
+tar -xvf make-4.4.tar.gz
+cd make-4.4
+```
+```
+sed -e '/ifdef SIGPIPE/,+2 d' \
+    -e '/undef  FATAL_SIG/i FATAL_SIG (SIGPIPE);' \
+    -i src/main.c
+```
+```
+./configure --prefix=/usr   \
+            --without-guile \
+            --host=$LFS_TGT \
+            --build=$(build-aux/config.guess)
+```
+```
+make
+```
+```
+make DESTDIR=$LFS install
+```
+```
+cd ..
+rm -rf make-4.4
+```
+
+# Patch
+The Patch package contains a program for modifying or creating files by applying a “patch” file typically created by the diff program.
+
+```
+tar -xvf patch-2.7.6.tar.gz
+cd patch-2.7.6
+```
+LS --> you should 
+AUTHORS		GNUmakefile  Makefile.in  aclocal.m4  config.h	     configure	   maint.mk   stamp-h1
+COPYING		INSTALL      NEWS	  bootstrap   config.hin     configure.ac  patch.man  tests
+ChangeLog	Makefile     README	  build-aux   config.log     lib	   pc
+ChangeLog-2011	Makefile.am  TODO	  cfg.mk      config.status  m4		   src
+
+```
+./configure --prefix=/usr   \
+            --host=$LFS_TGT \
+            --build=$(build-aux/config.guess)
+```
+make
+```
+```
+make DESTDIR=$LFS install
+```
+
+```
+cd ..
+rm -rf patch-2.7.6
+```
+
+# Sed 
+The Sed package contains a stream editor.
+
+... whatever this is, i probably dont not that important
+
+```
+tar -xvf sed-4.9.tar.gz
+```
+```
+./configure --prefix=/usr   \
+            --host=$LFS_TGT
+```
+
+```
+make
+```
+```
+make DESTDIR=$LFS install
+```
+
+# Tar
+
+WIDELY IMPORTANT! Give's the heckin ability to zip and unzip files
+
+The Tar package provides the ability to create tar archives as well as perform various other kinds of archive manipulation. Tar can be used on previously created archives to extract files, to store additional files, or to update or list files which were already stored.
+
+
+like burh, you're using it HERE!
+```
+tar -xvf tar-1.34.tar.gz
+cd tar
+```
+```
+./configure --prefix=/usr                     \
+            --host=$LFS_TGT                   \
+            --build=$(build-aux/config.guess)
+```
+```
+make
+```
+```
+make DESTDIR=$LFS install
+```
+
+# Xz
+
+its like tar, but for gz instead? apparently xz correlates to gz? and tar.gz is what the file is called. But i guess the tar command uses gz as an requirement?
+
+The Xz package contains programs for compressing and decompressing files. It provides capabilities for the lzma and the newer xz compression formats. Compressing text files with xz yields a better compression percentage than with the traditional gzip or bzip2 commands.
+
+```
+tar -xvf xz-5.4.1.tar.gz
+cd xz-5.4.1
+```
+```
+./configure --prefix=/usr                     \
+            --host=$LFS_TGT                   \
+            --build=$(build-aux/config.guess) \
+            --disable-static                  \
+            --docdir=/usr/share/doc/xz-5.4.1
+```
+```
+make
+```
+```
+make DESTDIR=$LFS install
+```
+Okay, remove this one though, cause its harmful and would cause problems... i guess you need to check and know if you can or cant
 ```
