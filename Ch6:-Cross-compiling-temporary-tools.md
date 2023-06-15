@@ -423,3 +423,104 @@ make DESTDIR=$LFS install
 ```
 Okay, remove this one though, cause its harmful and would cause problems... i guess you need to check and know if you can or cant
 ```
+cd ..
+rm -rf xz-5.4.1
+```
+
+# Binutils part 2
+
+very necesary for running C programs. Recall that programs go to the compiler-->Linker-->app (.exe)
+
+The Binutils package contains a linker, an assembler, and other tools for handling object files.
+
+```
+tar -xvf sed binutils-2.40.tar.gz
+cd binutils-2.40
+```
+
+```
+sed '6009s/$add_dir//' -i ltmain.sh
+```
+```
+mkdir -v build
+cd       build
+```
+```
+../configure                   \
+    --prefix=/usr              \
+    --build=$(../config.guess) \
+    --host=$LFS_TGT            \
+    --disable-nls              \
+    --enable-shared            \
+    --enable-gprofng=no        \
+    --disable-werror           \
+    --enable-64-bit-bfd
+```
+```
+make
+```
+```
+make DESTDIR=$LFS install
+```
+```
+rm -v $LFS/usr/lib/lib{bfd,ctf,ctf-nobfd,opcodes}.{a,la}
+```
+
+# Gcc part 2
+This one is 4.6 SBU of build time so you need to keep things running. Who would expect? its a compiler, for c and c++. Actually insane dude.
+
+The GCC package contains the GNU compiler collection, which includes the C and C++ compilers.
+
+```
+
+```
+```
+tar -xf ../mpfr-4.2.0.tar.xz
+mv -v mpfr-4.2.0 mpfr
+tar -xf ../gmp-6.2.1.tar.xz
+mv -v gmp-6.2.1 gmp
+tar -xf ../mpc-1.3.1.tar.gz
+mv -v mpc-1.3.1 mpc
+```
+This will do nothing, cause you're working on a Raspberry Pi, not an x86 machine. The Pi uses ARM64
+```
+case $(uname -m) in
+  x86_64)
+    sed -e '/m64=/s/lib64/lib/' -i.orig gcc/config/i386/t-linux64
+  ;;
+esac
+```
+```
+sed '/thread_header =/s/@.*@/gthr-posix.h/' \
+    -i libgcc/Makefile.in libstdc++-v3/include/Makefile.in
+```
+```
+mkdir -v build
+```
+```
+../configure                                       \
+    --build=$(../config.guess)                     \
+    --host=$LFS_TGT                                \
+    --target=$LFS_TGT                              \
+    LDFLAGS_FOR_TARGET=-L$PWD/$LFS_TGT/libgcc      \
+    --prefix=/usr                                  \
+    --with-build-sysroot=$LFS                      \
+    --enable-default-pie                           \
+    --enable-default-ssp                           \
+    --disable-nls                                  \
+    --disable-multilib                             \
+    --disable-libatomic                            \
+    --disable-libgomp                              \
+    --disable-libquadmath                          \
+    --disable-libssp                               \
+    --disable-libvtv                               \
+    --enable-languages=c,c++
+```
+```
+cd       build
+make
+```
+
+```
+make DESTDIR=$LFS install
+```
