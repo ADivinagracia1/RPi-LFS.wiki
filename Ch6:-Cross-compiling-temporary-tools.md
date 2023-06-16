@@ -497,6 +497,7 @@ sed '/thread_header =/s/@.*@/gthr-posix.h/' \
 ```
 ```
 mkdir -v build
+cd       build
 ```
 ```
 ../configure                                       \
@@ -518,7 +519,6 @@ mkdir -v build
     --enable-languages=c,c++
 ```
 ```
-cd       build
 make
 ```
 
