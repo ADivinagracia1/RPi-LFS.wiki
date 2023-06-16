@@ -22,3 +22,48 @@ Begin by creating the directories on which these virtual file systems will be mo
 ```
 mkdir -pv $LFS/{dev,proc,sys,run}
 ```
+
+### Mounting and Populating /dev
+
+Running `ls -l /dev` will show you the existing devices on the host system. As expected, `ls -l $LFS/dev` will show no devices on it since we haven't touched `$LFS/dev`.
+
+During a normal boot of an LFS system, the kernel automatically mounts the `devtmpfs` file system on the `/dev` directory; the kernel creates device nodes on that virtual file system during the boot process.
+
+A host-agnostic way to populate the $LFS/dev directory is by bind mounting the host system's /dev directory. A bind mount is a special type of mount that makes a directory subtree or a file visible at some other location.
+```
+mount -v --bind /dev $LFS/dev
+```
+
+### Mounting Virtual Kernel File Systems
+
+```
+mount -v --bind /dev/pts $LFS/dev/pts
+mount -vt proc proc $LFS/proc
+mount -vt sysfs sysfs $LFS/sys
+mount -vt tmpfs tmpfs $LFS/run
+```
+
+**IMPORTANT:** If the Raspberry Pi gets reset or disconnected, the *above two* commands need to be run again since these are temporary variables
+
+# Entering Chroot Environment
+
+Currently, `ls -l /` will show the contents of the root of the host system (Raspbian Lite). Chroot will essentially direct the root directory `/` in a directory of our choice: `$LFS`
+
+Display the bash_profile of the lfs user (note: found in the host system)
+```
+cat /home/lfs/.bashrc
+```
+export CFLAGS="-02 -p
+
+```
+chroot "$LFS" /usr/bin/env -i   \
+    HOME=/root                  \
+    TERM="$TERM"                \
+    PS1='(lfs chroot) \u:\w\$ ' \
+    PATH=/usr/bin:/usr/sbin     \
+    export CFLAGS="-02 -pipe -march=armv8-a+crc+simd -mtune=cortex-a72 -mfpu=neon-fp-armv8 -mfloat-abi=hard" \
+    export CXXFLAGS="${CFLAGS}" \
+    export MAKEFLAGS="-j4"      \
+    /bin/bash --login
+```
+
