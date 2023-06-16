@@ -525,3 +525,11 @@ make
 ```
 make DESTDIR=$LFS install
 ```
+As a finishing touch, create a utility symlink. Many programs and scripts run cc instead of gcc
+```
+ln -sv gcc $LFS/usr/bin/cc
+```
+```
+cd ..
+rm -rf gcc-12.2.0
+```
