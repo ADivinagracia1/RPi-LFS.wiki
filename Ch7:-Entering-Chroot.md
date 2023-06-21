@@ -12,6 +12,8 @@ The password you set for your root user is `root`
 
 Currently, the whole directory hierarchy in $LFS is owned by the user lfs, a user that exists only on the host system. This means that the directories under `$LFS` are owned under a user ID without a corresponding account. The fix is to change the ownership of `$LFS/*` to the `root` user
 
+
+The following directories are owned by the *root user*
 ```
 chown -R root:root $LFS/{usr,lib,var,etc,bin,sbin,tools}
 ```
