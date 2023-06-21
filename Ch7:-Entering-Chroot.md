@@ -18,7 +18,7 @@ The following directories are owned by the *root user*
 chown -R root:root $LFS/{usr,lib,var,etc,bin,sbin,tools}
 ```
 
-Applications running in userspace utilize various file systems created by the kernel to communicate with the kernel itself. These file systems are virtual. The content of these file systems resides in memory. These file systems must be mounted in the $LFS directory tree so the applications can find them in the chroot environment.
+These file systems must be mounted in the $LFS directory tree so the applications can find them in the chroot environment.
 
 Begin by creating the directories on which these virtual file systems will be mounted:
 ```
@@ -31,7 +31,6 @@ Running `ls -l /dev` will show you the existing devices on the host system. As e
 
 During a normal boot of an LFS system, the kernel automatically mounts the `devtmpfs` file system on the `/dev` directory; the kernel creates device nodes on that virtual file system during the boot process.
 
-A host-agnostic way to populate the $LFS/dev directory is by bind mounting the host system's /dev directory. A bind mount is a special type of mount that makes a directory subtree or a file visible at some other location.
 ```
 mount -v --bind /dev $LFS/dev
 ```
