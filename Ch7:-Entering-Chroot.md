@@ -70,7 +70,7 @@ chroot "$LFS" /usr/bin/env -i   \
 At this point, your terminal will have the `(lfs chroot)` tag. It is important that all the commands throughout the remainder of this chapter and the following chapters are run from within the chroot environment
 
 
-###**IMPORTANT:** 
+### **IMPORTANT:** 
 If the Raspberry Pi gets reset or disconnected, the *above three* commands need to be run again since these are temporary variables
 
 # Creating Directories and Essential Files
