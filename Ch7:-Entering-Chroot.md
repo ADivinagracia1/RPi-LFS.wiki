@@ -65,7 +65,15 @@ chroot "$LFS" /usr/bin/env -i   \
     MAKEFLAGS="-j4"      \
     /bin/bash --login
 ```
-
+```
+chroot "$LFS" /usr/bin/env -i   \
+    HOME=/root                  \
+    TERM="$TERM"                \
+    PS1='(lfs chroot) \u:\w\$ ' \
+    PATH=/usr/bin:/usr/sbin     \
+    MAKEFLAGS="-j4"      \
+    /bin/bash --login
+```
 At this point, your terminal will have the `(lfs chroot)` tag. It is important that all the commands throughout the remainder of this chapter and the following chapters are run from within the chroot environment
 
 
