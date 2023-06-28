@@ -54,8 +54,12 @@ cat /home/lfs/.bashrc
 ```
 export CFLAGS="-02 -p
 
-## **IMPORTANT:** 
+
+***
+**IMPORTANT:** 
 If the Raspberry Pi gets reset or disconnected, the **above 3** commands need to be run again since these are temporary variables
+***
+
 
 Enable the CHROOT command: Pick one of the two below 
 ```
