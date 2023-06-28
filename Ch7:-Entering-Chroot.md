@@ -54,6 +54,10 @@ cat /home/lfs/.bashrc
 ```
 export CFLAGS="-02 -p
 
+## **IMPORTANT:** 
+If the Raspberry Pi gets reset or disconnected, the **above 3** commands need to be run again since these are temporary variables
+
+Enable the CHROOT command: Pick one of the two below 
 ```
 chroot "$LFS" /usr/bin/env -i   \
     HOME=/root                  \
@@ -75,10 +79,6 @@ chroot "$LFS" /usr/bin/env -i   \
     /bin/bash --login
 ```
 At this point, your terminal will have the `(lfs chroot)` tag. It is important that all the commands throughout the remainder of this chapter and the following chapters are run from within the chroot environment
-
-
-## **IMPORTANT:** 
-If the Raspberry Pi gets reset or disconnected, the **above five** commands need to be run again since these are temporary variables
 
 # Creating Directories and Essential Files
 ```
